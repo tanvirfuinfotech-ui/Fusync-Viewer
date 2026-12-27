@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Fusync Viewer</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 14px/1.5 "Segoe UI", Arial, sans-serif; background: #f0f5fc; color: #0f172a; padding: 20px; }
+  main { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  section { background: #fff; border: 1px solid #dbe4f0; border-radius: 8px; padding: 20px; }
+  h2 { font-size: 16px; margin-bottom: 12px; }
+  label { display: block; font-weight: 600; margin: 12px 0 4px; }
+  input { width: 100%; padding: 10px 12px; font: inherit; border: 1px solid #cfd9e6; border-radius: 5px; }
+  input[readonly] { background: #f8fbff; font-size: 19px; font-weight: 700; color: #1e40af; }
+  button { width: 100%; margin-top: 16px; padding: 11px; font: 700 14px "Segoe UI", Arial, sans-serif; color: #fff; background: #2563eb; border: 0; border-radius: 5px; cursor: pointer; }
+  .status { margin-top: 18px; color: #15803d; }
+  #message { margin-top: 16px; color: #b91c1c; text-align: center; }
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <h2>Allow Remote Control</h2>
+    <label for="my-id">Your ID</label>
+    <input id="my-id" readonly>
+    <label for="my-pass">Password</label>
+    <input id="my-pass" readonly>
+    <p class="status">&#9679; Ready to connect</p>
+  </section>
+  <section>
+    <h2>Control Remote Computer</h2>
+    <form id="connect">
+      <label for="partner-id">Partner ID</label>
+      <input id="partner-id" placeholder="Enter partner ID" required>
+      <label for="partner-pass">Password</label>
+      <input id="partner-pass" type="password" placeholder="Enter password" required>
+      <button type="submit">Connect to partner</button>
+    </form>
+  </section>
+</main>
+<p id="message" role="status"></p>
+<script>
+  // Demo values only: they are not registered with any server.
+  const random = (chars, n) =>
+    Array.from(crypto.getRandomValues(new Uint32Array(n)), (x) => chars[x % chars.length]).join("");
+  document.getElementById("my-id").value = random("0123456789", 9).replace(/(\d{3})(?=\d)/g, "$1 ");
+  document.getElementById("my-pass").value = random("abcdefghjkmnpqrstuvwxyz23456789", 8);
+  document.getElementById("connect").addEventListener("submit", (e) => {
+    e.preventDefault();
+    document.getElementById("message").textContent =
+      "Remote connection is not available in this starter version.";
+  });
+</script>
+</body>
+</html>
